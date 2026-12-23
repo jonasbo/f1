@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 # The ID is also the folder in %LOCALAPPDATA% that updates replace and the uninstaller deletes.
 # The seasons are elsewhere, in %APPDATA%\F1 Klassement.
 vpk pack --packId F1Klassement --packTitle 'F1 Klassement' --packAuthors 'F1 Klassement' `
-    --packVersion $Version --packDir release/win-unpacked --mainExe 'F1 Klassement.exe' `
+    --packVersion $Version --runtime win-x64 --packDir release/win-unpacked --mainExe 'F1 Klassement.exe' `
     --icon app/icon.ico --aumid nl.klassement.f1 --shortcuts 'Desktop,StartMenuRoot' `
     --delta None --noPortable --skip-updates --outputDir $Output
 if ($LASTEXITCODE) { exit $LASTEXITCODE }

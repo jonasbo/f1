@@ -18,6 +18,8 @@ async function wait(what,check){
 }
 const installed=()=>fs.readFileSync(path.join(root,'current','sq.version'),'utf8').match(/<version>(.*?)<\/version>/)[1]
 const processes=()=>execFileSync('powershell',['-NoProfile','-Command',"(Get-Process 'F1 Klassement' -ErrorAction Ignore).Id"],{encoding:'utf8'}).trim()
+// The updater also starts the app for a moment without a window.
+const hasWindow=()=>execFileSync('powershell',['-NoProfile','-Command',"(Get-Process 'F1 Klassement' -ErrorAction Ignore | Where-Object MainWindowTitle -eq 'F1 Klassement').Id"],{encoding:'utf8'}).trim()
 // Runs the installed app and returns functions to use its page with.
 async function open(){
  const app=spawn(exe,['--remote-debugging-port='+port],{env:{...process.env,F1_UPDATES:path.resolve(updates)},stdio:'ignore'})
@@ -61,7 +63,7 @@ async function test(){
  await js("$('#update').click()")
  await wait('the app closes for the update',()=>app.exitCode!==null)
  await wait('the update is installed',()=>installed()===next)
- await wait('the new version opens',processes)
+ await wait('the new version opens',hasWindow)
  assert.equal(fs.readFileSync(season,'utf8'),saved)
 
  // Again with the debugging port, to look inside the new version.
