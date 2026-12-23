@@ -1,0 +1,35 @@
+F1 KLASSEMENT  |  Windows 64-bit
+
+Eerste keer
+1. Pak de zip uit. Dubbelklik op F1-Klassement-Setup.exe.
+2. Open F1 Klassement via het startmenu als het niet automatisch opent.
+3. Kies Seizoen > JSON openen. Kies F1-2026.json uit de uitgepakte map.
+4. Controleer de 26 lijnen en 23 races en klik op Bevestigen.
+   Dit hoeft maar één keer. Opnieuw importeren vervangt je wijzigingen.
+
+Een nieuw seizoen
+Kies Seizoen > Seizoen maken. Neem eventueel de coureurs over.
+Maak bij Deelnemers voor elke voorspelling een nieuwe lijn.
+Vul de tien posities en poleposition in. Eén persoon mag meerdere lijnen
+hebben. Met Kopieer geef je een nieuwe lijn dezelfde startgegevens.
+Elke voorspelling geldt voor alle races, ook als je later iets wijzigt.
+
+Races
+Gebruik Kalender ophalen of voeg zelf een race toe met + Race.
+Klik op Race en uitslag om de top 10 en poleposition in te vullen.
+Vink Uitslag definitief aan om de punten mee te tellen.
+Je krijgt één punt per juiste positie en één punt voor de juiste pole.
+
+Ontbrekende uitslagen ophalen slaat afgeronde races over.
+Bij een straf of diskwalificatie kies je Alle uitslagen opnieuw controleren.
+Vergelijk oud en nieuw en vink aan welke wijzigingen je wilt overnemen.
+Controleer vooral handmatige invoer en afwijkende racenamen.
+Alleen voor ophalen heb je internet nodig.
+
+PDF en back-ups
+Klik op PDF maken voor de laatste stand.
+Gebruik Seizoen > Back-up maken om een kopie op een veilige plek te bewaren.
+Herstel een kopie met JSON openen. De app bewaart ook automatisch de laatste
+30 eerdere versies per seizoen in %APPDATA%\F1 Klassement\backups.
+
+De gegevens in F1-2026.json bevatten namen. Deel ze alleen met de beheerder.

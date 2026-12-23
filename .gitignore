@@ -1,0 +1,7 @@
+node_modules/
+release/
+dist/
+userdata/
+F1-*.json
+*.zip
+*.pdf
