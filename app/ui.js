@@ -1,6 +1,6 @@
 const $=q=>document.querySelector(q),dialog=$('dialog'),form=$('form')
 const tabs=['Klassement','Deelnemers','Races','Seizoen']
-let s,years=[],tab=0,timer,submit,busy=false
+let version,s,years=[],tab=0,timer,submit,busy=false
 const label=r=>r.label||dutch[r.name]||r.name
 const btn=(act,text,cls='')=>`<button type="button" class="${cls}" data-act="${act}">${text}</button>`
 const opts=(a,value)=>a.map(([v,t])=>`<option value="${v}" ${v===value?'selected':''}>${esc(t)}</option>`).join('')
@@ -57,7 +57,7 @@ function render(){
   info='Gegevens worden automatisch op deze computer bewaard.'
   body=`<div class="cards"><article><h2>Nieuw seizoen</h2><p>Begin met een leeg klassement en voeg zelf deelnemers en races toe.</p>${btn('new','+ Seizoen maken','red')}</article>
   <article><h2>Seizoen importeren</h2><p>Kies een seizoenbestand of de oorspronkelijke map met deelnemers en races.</p><div class="actions">${btn('import','JSON openen')+btn('folder','Oude map kiezen')}</div></article>
-  ${s?`<article><h2>Back-up van ${s.year}</h2><p>${s.entries.length} lijnen · ${s.races.length} races · ${complete.length} uitslagen. Bewaar een kopie om het seizoen te delen of te herstellen.</p>${btn('export','Back-up maken')}</article><article><h2>Coureurs</h2><p>${s.drivers.map(esc).join(' · ')||'Voeg coureurs toe tijdens het invoeren van een lijn of uitslag.'}</p>${btn('driver','+ Coureur toevoegen')}</article>`:''}</div>`
+  ${s?`<article><h2>Back-up van ${s.year}</h2><p>${s.entries.length} lijnen · ${s.races.length} races · ${complete.length} uitslagen. Bewaar een kopie om het seizoen te delen of te herstellen.</p>${btn('export','Back-up maken')}</article><article><h2>Coureurs</h2><p>${s.drivers.map(esc).join(' · ')||'Voeg coureurs toe tijdens het invoeren van een lijn of uitslag.'}</p>${btn('driver','+ Coureur toevoegen')}</article>`:''}${version?`<article><h2>Versie ${esc(version)}</h2><p>De app zoekt bij het starten naar een nieuwe versie. Je seizoenen blijven bij het bijwerken bewaard.</p>${btn('check','Zoeken naar updates')}</article>`:''}</div>`
  }else if(tab===0){
   info=(last?'Na '+esc(label(last))+' · ':'')+races.length+' van '+s.races.length+' races meegeteld · '+rows.length+' lijnen'
   body=rows.length?table('<th>#</th><th class="person">Deelnemer</th>'+races.map(r=>'<th title="'+esc(label(r))+'">'+esc(label(r).slice(0,3).toUpperCase())+'<small>R'+r.round+'</small></th>').join('')+'<th>Punten</th>',rows.map(x=>`<tr><td>${x.rank}</td><td class="person"><b>${esc(x.name)}</b> <span class="muted">#${x.id}</span></td>${x.scores.map(n=>cell(n||'<span class="muted">0</span>')).join('')}<td>${x.total}</td></tr>`).join(''),'score'):empty('Voeg de eerste voorspelling toe.',btn('entry','+ Nieuwe lijn','red'))

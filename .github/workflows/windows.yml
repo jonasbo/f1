@@ -1,0 +1,74 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  # On main a run may be publishing a release.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm run build
+      - run: dotnet tool install --global vpk --version 1.2.161
+      - name: Build the installer
+        id: pack
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          ./pack.ps1 $version
+          "version=$version" >> $env:GITHUB_OUTPUT
+          # The same app as a newer version, to test the update with.
+          ./pack.ps1 99.0.0 "$env:RUNNER_TEMP/next"
+      - name: Install, update and uninstall
+        shell: pwsh
+        run: node test-installer.js dist/F1Klassement-win-Setup.exe "$env:RUNNER_TEMP/next" 99.0.0
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots
+      - uses: actions/upload-artifact@v7
+        with:
+          name: f1-klassement-setup
+          path: dist
+          if-no-files-found: error
+
+  # Publishes a version that has no release yet, so raising the version on main makes a release.
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: f1-klassement-setup
+          path: dist
+      - name: Publish a new version
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released."
+          else
+            gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "F1 Klassement ${TAG#v}" --generate-notes
+          fi

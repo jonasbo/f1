@@ -1,8 +1,12 @@
+// Must run first: the installer and uninstaller start the app for a moment, and then this ends it.
+// Applying updates at startup would stop a copy that is already running.
+require('velopack').VelopackApp.build().setAutoApplyOnStartup(false).run()
 const {app,BrowserWindow,dialog,ipcMain,shell}=require('electron')
 const fs=require('node:fs'),path=require('node:path')
-const {validate}=require('./core'),updates=require('./api'),report=require('./report')
+const {validate}=require('./core'),updates=require('./api'),report=require('./report'),updater=require('./update')
 const root=path.join(app.getPath('appData'),'F1 Klassement')
 app.setPath('userData',root)
+app.setAppUserModelId('nl.klassement.f1') // the same as in pack.ps1
 const seasons=path.join(root,'seasons'),backups=path.join(root,'backups'),settings=path.join(root,'settings.json')
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''))
 function write(file,data){
@@ -55,6 +59,9 @@ async function run(e,op,s,arg){
  case 'save':return save(s)
  case 'pdf':return pdf(s,arg)
  case 'fetch':return updates(validate(s),arg,msg=>e.sender.send('progress',msg))
+ case 'version':return updater.version()
+ case 'check':return updater.check()
+ case 'update':return updater.install()
  case 'export':{
   const {filePath}=await dialog.showSaveDialog(win,{defaultPath:'F1-'+s.year+'.json',filters:[{name:'Seizoen',extensions:['json']}]})
   if(filePath){write(filePath,validate(s));return true}

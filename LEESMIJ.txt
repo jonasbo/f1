@@ -1,10 +1,24 @@
 F1 KLASSEMENT  |  Windows 64-bit
 
+Installeren
+Download de app en dubbelklik op het bestand:
+https://github.com/jonasbo/f1/releases/latest/download/F1Klassement-win-Setup.exe
+Waarschuwt Windows voor een onbekende uitgever? Kies Meer informatie > Toch
+uitvoeren. Je hebt geen beheerdersrechten nodig.
+
+Had je al versie 1.0? Verwijder die eerst via Instellingen > Apps. Je seizoenen
+blijven staan en de nieuwe versie opent ze vanzelf. Gebruikte je de Portable,
+gooi die dan weg.
+
+Bijwerken
+Is er een nieuwe versie, dan staat bovenaan de knop Bijwerken naar. Klik erop:
+de app downloadt de versie, sluit en opent opnieuw. Je seizoenen blijven staan.
+De app zoekt bij het starten. Via Seizoen kun je ook zelf zoeken.
+
 Eerste keer
-1. Pak de zip uit. Dubbelklik op F1-Klassement-Setup.exe.
-2. Open F1 Klassement via het startmenu als het niet automatisch opent.
-3. Kies Seizoen > JSON openen. Kies F1-2026.json uit de uitgepakte map.
-4. Controleer de 26 lijnen en 23 races en klik op Bevestigen.
+1. Open F1 Klassement via het startmenu als het niet automatisch opent.
+2. Kies Seizoen > JSON openen. Kies het bestand F1-2026.json dat je kreeg.
+3. Controleer de 26 lijnen en 23 races en klik op Bevestigen.
    Dit hoeft maar één keer. Opnieuw importeren vervangt je wijzigingen.
 
 Een nieuw seizoen
@@ -24,7 +38,7 @@ Ontbrekende uitslagen ophalen slaat afgeronde races over.
 Bij een straf of diskwalificatie kies je Alle uitslagen opnieuw controleren.
 Vergelijk oud en nieuw en vink aan welke wijzigingen je wilt overnemen.
 Controleer vooral handmatige invoer en afwijkende racenamen.
-Alleen voor ophalen heb je internet nodig.
+Alleen voor ophalen en bijwerken heb je internet nodig.
 
 PDF en back-ups
 Klik op PDF maken voor de laatste stand.
