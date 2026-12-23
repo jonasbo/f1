@@ -54,6 +54,8 @@ Use electron-builder for the app folder and [Velopack](https://velopack.io) (`pa
 
 To release, raise `version` with `npm version minor --no-git-tag-version` and merge that into `main`. The Windows workflow installs, updates and uninstalls the app with `test-installer.js`, then publishes a [GitHub release](https://github.com/jonasbo/f1/releases) if that version has none yet. Installed apps find it at their next start.
 
+`app/icon.svg` is the design of the icon. `app/icon-small.svg` is a bolder version for 16 to 32 pixels. `icon.ico` holds both and `icon.png` is the large one; make them again when you change a drawing.
+
 Keep personal season files outside the distribution. Supply the organizer with a separate 2026 season export. Sign the release if a certificate is available and check Windows warnings on a clean machine.
 
 Test as a standard Windows user without developer tools. Import 2026, compare standings and inspect the PDF against the Abu Dhabi report. Create another year offline, add two lines for one person, enter a race, correct the pole, export, restart and verify persistence. Test failed fetches, conflicting updates, backup restoration, long names, multi-page output and an app upgrade without data loss.
