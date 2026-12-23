@@ -74,6 +74,14 @@ async function test(){
  await js("tab=3;render();document.querySelector('[data-act=check]').click()")
  await wait('there is no newer version',()=>js("$('#update').hidden&&$('#toast').textContent==='Je hebt de nieuwste versie.'"))
  await shot('updated')
+ // A long season, which is not saved: only the table may scroll, not the page around it.
+ await js(`s=validate({version:1,year:2026,drivers:[],races:[],entries:Array.from({length:60},(_,i)=>({id:i+1,name:'Test',pole:'A',picks:[...'ABCDEFGHIJ']}))})`)
+ for(const i of [0,1]){
+  await js(`tab=${i};render()`)
+  assert(await js("$('.panel').scrollHeight>$('.panel').clientHeight"),'the table scrolls')
+  assert(await js("[document.documentElement,$('main')].every(x=>x.scrollHeight<=x.clientHeight&&x.scrollWidth<=x.clientWidth)"),'the page does not scroll')
+  await shot('long-'+i)
+ }
  // Not app.kill(): that ends only the main process, and Electron's other processes stay.
  await js('void setTimeout(()=>close())')
  await wait('closing the window ends the app',()=>!processes())

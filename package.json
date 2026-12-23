@@ -1,6 +1,6 @@
 {
   "name": "formule1",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Lokaal Formule 1-klassement",
   "main": "app/main.js",
   "scripts": {
