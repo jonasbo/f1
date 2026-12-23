@@ -1,4 +1,10 @@
 pool.progress(t=>{if($('#progress'))$('#progress').textContent=t})
+async function checkVersion(){
+ const next=await run('check'),b=$('#update')
+ b.hidden=!next
+ b.textContent='Bijwerken naar '+next
+ return next
+}
 async function fetchUpdates(mode){
  const cal=mode==='calendar'
  modal('Jolpica · '+s.year,'<p id="progress">Gegevens ophalen…</p>')
@@ -52,6 +58,14 @@ document.onclick=e=>{
   switch(op){
   case 'close':return dialog.close()
   case 'pdf':return run('pdf',s)
+  case 'check':if(!await checkVersion())toast('Je hebt de nieuwste versie.');return
+  case 'update':{
+   const b=$('#update'),text=b.textContent
+   b.disabled=true;b.textContent='Downloaden…'
+   // After a download the app closes and opens again as the new version.
+   try{await run('update')}catch(err){b.disabled=false;b.textContent=text;throw err}
+   return
+  }
   case 'export':if(await run('export',s))toast('Back-up opgeslagen');return
   case 'import':case 'folder':{
    const data=await run('import',op)
@@ -82,6 +96,8 @@ document.onclick=e=>{
 guard(async()=>{
  const list=await run('list')
  years=list.years
+ version=await run('version')
  await load(years.includes(list.last)?list.last:years[0])
 })
-
+// Without a connection the next start tries again.
+checkVersion().catch(()=>{})

@@ -1,6 +1,6 @@
 # F1 Klassement for Windows
 
-Give the organizer a single setup EXE. Double-clicking installs for the current Windows user, adds a Start menu shortcut and opens the app. Reopen the last season automatically. Provide a portable EXE from the same build for anyone who prefers to skip installation. Both use the same local data.
+Give the organizer a single setup EXE. Double-clicking installs for the current Windows user, adds a Start menu shortcut and opens the app. Reopen the last season automatically. Offer newer versions in the app and install them with one click.
 
 ## Organizer workflow
 
@@ -50,6 +50,10 @@ Test with mocked API requests. With 23 completed races, a default fetch must mak
 
 ### 5. Package and test the handoff
 
-Use electron-builder with a per-user NSIS installer and portable Windows target. Keep personal season files outside the distribution. Supply the organizer with a separate 2026 season export. Sign the release if a certificate is available and check Windows warnings on a clean machine.
+Use electron-builder for the app folder and [Velopack](https://velopack.io) (`pack.ps1`) for the per-user installer and update package. The package ID is `F1Klassement`. Velopack installs into `%LOCALAPPDATA%\<package ID>` and empties that folder when it installs or uninstalls, so never store data there.
+
+To release, raise `version` with `npm version minor --no-git-tag-version` and merge that into `main`. The Windows workflow installs, updates and uninstalls the app with `test-installer.js`, then publishes a [GitHub release](https://github.com/jonasbo/f1/releases) if that version has none yet. Installed apps find it at their next start.
+
+Keep personal season files outside the distribution. Supply the organizer with a separate 2026 season export. Sign the release if a certificate is available and check Windows warnings on a clean machine.
 
 Test as a standard Windows user without developer tools. Import 2026, compare standings and inspect the PDF against the Abu Dhabi report. Create another year offline, add two lines for one person, enter a race, correct the pole, export, restart and verify persistence. Test failed fetches, conflicting updates, backup restoration, long names, multi-page output and an app upgrade without data loss.

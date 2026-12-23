@@ -1,6 +1,6 @@
 {
   "name": "formule1",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Lokaal Formule 1-klassement",
   "main": "app/main.js",
   "scripts": {
@@ -10,6 +10,9 @@
   },
   "keywords": [],
   "type": "commonjs",
+  "dependencies": {
+    "velopack": "1.2.161"
+  },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
@@ -21,26 +24,15 @@
     "appId": "nl.klassement.f1",
     "productName": "F1 Klassement",
     "files": [
-      "app/**/*"
+      "app/**/*",
+      "!node_modules/velopack/lib/native/!(velopack_nodeffi_win_x64_msvc.node)"
     ],
     "win": {
       "icon": "app/icon.ico",
-      "target": [
-        "nsis",
-        "portable"
-      ]
-    },
-    "nsis": {
-      "artifactName": "F1-Klassement-Setup.exe",
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
-    },
-    "portable": {
-      "artifactName": "F1-Klassement-Portable.exe"
+      "target": "dir"
     },
     "directories": {
       "output": "release"
-    },
-    "compression": "normal"
+    }
   }
 }
