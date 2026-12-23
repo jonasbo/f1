@@ -72,8 +72,9 @@ async function test(){
  await js("tab=3;render();document.querySelector('[data-act=check]').click()")
  await wait('there is no newer version',()=>js("$('#update').hidden&&$('#toast').textContent==='Je hebt de nieuwste versie.'"))
  await shot('updated')
- app.kill()
- await wait('the app has ended',()=>!processes())
+ // Not app.kill(): that ends only the main process, and Electron's other processes stay.
+ await js('void setTimeout(()=>close())')
+ await wait('closing the window ends the app',()=>!processes())
 
  execFileSync(path.join(root,'Update.exe'),['--silent','uninstall'],{timeout:120000})
  await wait('the app is uninstalled',()=>!fs.existsSync(exe))
